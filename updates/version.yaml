@@ -4,3 +4,5 @@ v1.0.1:
   - add_permissions_to_user_groups.php
 v1.0.2:
   - Fixed hierarchical permission system to properly support parent-child relationships
+v1.0.3:
+  - Enforce permission check on AJAX and POST handlers in CheckPermission component

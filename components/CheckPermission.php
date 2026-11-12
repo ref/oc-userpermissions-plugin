@@ -2,6 +2,7 @@
 
 use Auth;
 use ANIKIN\UserPermissions\Classes\Permission;
+use October\Rain\Exception\ApplicationException;
 
 /**
  * Component CheckPermission
@@ -68,6 +69,29 @@ class CheckPermission extends \Cms\Classes\ComponentBase
     }
 
     /**
+     * Guards the page handlers when the component restricts access to the page.
+     *
+     * The CMS runs AJAX handlers (and postback handlers) before the page cycle, so the redirect
+     * in onRun() never applies to them. The check is bound to `ajax.beforeRunHandler`, which the
+     * CMS fires before every handler, so a denial is returned as a regular AJAX error.
+     *
+     * Without a redirect the page stays open to everyone and only sets `hasPermission`,
+     * so its handlers are not blocked.
+     */
+    public function init()
+    {
+        if ( ! $this->property('redirect')) {
+            return;
+        }
+
+        $this->controller->bindEvent('ajax.beforeRunHandler', function () {
+            if ( ! $this->userHasPermission()) {
+                throw new ApplicationException('You do not have permission to perform this action.');
+            }
+        });
+    }
+
+    /**
      * Executes when the component runs on a page.
      *
      * Checks if the current user has the required permission. If not, it redirects the user
@@ -75,12 +99,9 @@ class CheckPermission extends \Cms\Classes\ComponentBase
      */
     public function onRun()
     {
-        $permission = $this->property('permission');
         $redirect = $this->property('redirect');
 
-        $user = Auth::getUser();
-
-        if ( ! $user || ! $user->hasPermission($permission)) {
+        if ( ! $this->userHasPermission()) {
             if ($redirect) {
                 return \Redirect::to($this->controller->pageUrl($redirect));
             }
@@ -91,5 +112,12 @@ class CheckPermission extends \Cms\Classes\ComponentBase
         }
 
         $this->page['hasPermission'] = true;
+    }
+
+    private function userHasPermission(): bool
+    {
+        $user = Auth::getUser();
+
+        return $user && $user->hasPermission($this->property('permission'));
     }
 }
