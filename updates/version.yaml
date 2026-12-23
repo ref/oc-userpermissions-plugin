@@ -8,3 +8,5 @@ v1.0.3:
   - Enforce permission check on AJAX and POST handlers in CheckPermission component
 v2.0.0:
   - Parent permissions no longer grant child permissions, the Permissions tab now requires the manage_roles permission, fixed permission ordering and the editor script on October CMS 4.2+
+v2.0.1:
+  - Requires composer/installers 2.4 or later, earlier versions are blocked by a Composer security advisory
