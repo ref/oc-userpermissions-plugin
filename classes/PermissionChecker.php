@@ -3,7 +3,7 @@
 /**
  * PermissionChecker
  *
- * Centralized permission checking logic with hierarchy support
+ * Centralized permission checking logic
  *
  * @package ANIKIN\UserPermissions
  * @author Constantine Anikin, mail@anikin.pro, https://anikin.pro
@@ -11,7 +11,10 @@
 class PermissionChecker
 {
     /**
-     * checks if permission exists with hierarchy support.
+     * checks if the permission is explicitly granted.
+     *
+     * a parent permission does not grant its children: `transactions` gives no access
+     * to `transactions.rollback`, every code has to be granted on its own.
      *
      * @param array|null $permissions Permissions array
      * @param string $permission Permission to check
@@ -27,41 +30,7 @@ class PermissionChecker
             return false;
         }
 
-        if (isset($permissions[$permission]) && $permissions[$permission] === 1) {
-            return true;
-        }
-
-        return self::hasParentPermission($permissions, $permission);
-    }
-
-    /**
-     * checks parent permissions in hierarchy.
-     *
-     * @param array $permissions
-     * @param string $permission
-     * @return bool
-     */
-    protected static function hasParentPermission(array $permissions, string $permission): bool
-    {
-        $parts = explode('.', $permission);
-
-        if (count($parts) <= 1) {
-            return false;
-        }
-
-        array_pop($parts);
-
-        while ( ! empty($parts)) {
-            $parentPermission = implode('.', $parts);
-
-            if (isset($permissions[$parentPermission]) && $permissions[$parentPermission] === 1) {
-                return true;
-            }
-
-            array_pop($parts);
-        }
-
-        return false;
+        return isset($permissions[$permission]) && $permissions[$permission] === 1;
     }
 
     /**

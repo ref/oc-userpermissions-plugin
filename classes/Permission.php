@@ -55,7 +55,7 @@ class Permission
          */
         $listPermissions = \Event::fire('anikin.userpermissions.listPermissions');
 
-        $result = [];
+        $items = [];
 
         if (is_array($listPermissions)) {
             foreach ($listPermissions as $permissions) {
@@ -68,10 +68,20 @@ class Permission
                         continue;
                     }
 
-                    $tab = $permission['tab'] ?? 'Other';
-                    $result[$tab][] = $permission;
+                    $items[] = $permission;
                 }
             }
+        }
+
+        // usort is stable, permissions with the same order keep their registration order
+        usort($items, function ($a, $b) {
+            return ($a['order'] ?? 999) <=> ($b['order'] ?? 999);
+        });
+
+        $result = [];
+
+        foreach ($items as $permission) {
+            $result[$permission['tab'] ?? 'Other'][] = $permission;
         }
 
         return $result;

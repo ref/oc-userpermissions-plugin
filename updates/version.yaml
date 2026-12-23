@@ -6,3 +6,5 @@ v1.0.2:
   - Fixed hierarchical permission system to properly support parent-child relationships
 v1.0.3:
   - Enforce permission check on AJAX and POST handlers in CheckPermission component
+v2.0.0:
+  - Parent permissions no longer grant child permissions, the Permissions tab now requires the manage_roles permission, fixed permission ordering and the editor script on October CMS 4.2+

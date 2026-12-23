@@ -29,8 +29,11 @@ class PermissionEditor extends \Backend\FormWidgets\PermissionEditor
 
     protected function loadAssets()
     {
-        $this->addCss('/modules/backend/formwidgets/permissioneditor/assets/css/permissioneditor.css');
-        $this->addJs('/modules/backend/formwidgets/permissioneditor/assets/js/permissioneditor.js');
+        // this widget has no assets of its own and reuses the core editor's,
+        // the parent knows how the installed October version expects them to be loaded
+        $this->assetPath = '/modules/backend/formwidgets/permissioneditor/assets';
+
+        parent::loadAssets();
     }
 
     public function getSaveValue($value): array|string

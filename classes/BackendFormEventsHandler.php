@@ -20,7 +20,8 @@ class BackendFormEventsHandler
                         'tab' => 'Permissions',
                         'label' => 'User Permissions',
                         'type' => 'ANIKIN\UserPermissions\FormWidgets\PermissionEditor',
-                        'mode' => 'checkbox'
+                        'mode' => 'checkbox',
+                        'permissions' => 'anikin.userpermissions.manage_roles'
                     ]
                 ]);
             }
@@ -34,7 +35,8 @@ class BackendFormEventsHandler
                             'tab' => 'Permissions',
                             'label' => 'Group Permissions',
                             'type' => 'ANIKIN\UserPermissions\FormWidgets\PermissionEditor',
-                            'mode' => 'checkbox'
+                            'mode' => 'checkbox',
+                            'permissions' => 'anikin.userpermissions.manage_roles'
                         ]
                     ]);
                 }
